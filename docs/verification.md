@@ -2,6 +2,10 @@
 
 ## First public version — 8 December 2026
 
+- Published at https://sparda15.github.io/ from commit `689e1fc`. GitHub Pages source is GitHub Actions, with HTTPS enforced.
+- [Workflow run 48145271061](https://github.com/Sparda15/Sparda15.github.io/actions/runs/48145271061) completed successfully: build and deploy both passed.
+- The live home page and `/projects/vtuber-ue57/` rendered correctly. The live MP40 gallery changed images, and the selected local WebP loaded with a 1200-pixel natural width. No browser errors were captured during these public-page checks.
+
 - Added VTuber Lab from its public repository documentation, keeping status In Development.
 - Added MP40 and grouped both ArtStation works under Technical Art.
 - `npm run validate` passed: 25 checked files, zero errors/warnings/hints, 14 HTML pages, 8 project details and 290 verified local references. Production image optimisation, metadata, sitemap and robots checks passed.
