@@ -1,0 +1,7 @@
+---
+import { profile } from '../data/profile';
+---
+<footer class="site-footer container">
+  <div><a class="wordmark" href="/">JMF<span>.</span></a><p>{profile.name}<br />Software engineering for real-time worlds.</p></div>
+  <div class="footer-links"><a href={profile.github}>GitHub ↗</a><a href="/contact/">Contact ↗</a><span>Built with Astro · {new Date().getFullYear()}</span></div>
+</footer>

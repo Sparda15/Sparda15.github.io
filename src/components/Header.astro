@@ -1,0 +1,29 @@
+---
+const links = [['/', 'Home'], ['/projects/', 'Projects'], ['/experience/', 'Experience'], ['/about/', 'About'], ['/contact/', 'Contact']];
+const path = Astro.url.pathname;
+---
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="wordmark" href="/" aria-label="Juan Manuel Fernández — home">JMF<span aria-hidden="true">.</span></a>
+    <nav aria-label="Main navigation">
+      {links.map(([href, label]) => <a href={href} aria-current={(href === '/' ? path === '/' : path.startsWith(href)) ? 'page' : undefined}>{label}</a>)}
+    </nav>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light theme" hidden><span aria-hidden="true">◐</span></button>
+  </div>
+</header>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('#theme-toggle');
+  function updateLabel() {
+    toggle?.setAttribute('aria-label', `Switch to ${document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'} theme`);
+  }
+  if (toggle) {
+    toggle.hidden = false;
+    updateLabel();
+    toggle.addEventListener('click', () => {
+      const theme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+      document.documentElement.dataset.theme = theme;
+      try { localStorage.setItem('theme', theme); } catch { /* Storage may be disabled. */ }
+      updateLabel();
+    });
+  }
+</script>

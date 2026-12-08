@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import MainLayout from '../../layouts/MainLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+const projects = (await getCollection('projects')).sort((a,b) => a.data.order - b.data.order);
+const categories = [...new Set(projects.map(p => p.data.category))];
+const allPlanned = projects.every(p => p.data.status === 'Planned');
+---
+<MainLayout title="Projects" description="ThermalSimulation, Modern Send2UE and planned independent projects in real-time simulation, Unreal Engine and engineering tools.">
+  <div class="container page-content"><header class="page-heading"><p class="eyebrow">INDEPENDENT ENGINEERING</p><h1>Projects & explorations<span>.</span></h1><p>From simulation architecture to low-level rendering. A growing space for technical work, decisions and documentation.</p></header>
+  <p class="notice">{allPlanned ? <>All listed projects are <strong>Planned</strong>. They describe intended independent work; no implementation, release or performance results are claimed.</> : <>Independent projects are labelled by their current status. <strong>Planned</strong> entries describe intended work, not completed implementations.</>}</p>
+  <div class="filters" role="group" aria-label="Filter projects by category" hidden><button type="button" class="filter" data-filter="all" aria-pressed="true">All projects</button>{categories.map(category => <button type="button" class="filter" data-filter={category} aria-pressed="false">{category}</button>)}</div>
+  <p id="project-count" class="eyebrow" aria-live="polite">{projects.length} projects</p>
+  <div class="project-grid">{projects.map(project => <ProjectCard project={project} />)}</div></div>
+</MainLayout>
+<script>
+  const filters = document.querySelector<HTMLElement>('.filters');
+  if (filters) filters.hidden = false;
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  buttons.forEach(button => button.addEventListener('click', () => {
+    buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    let count = 0;
+    document.querySelectorAll<HTMLElement>('[data-category]').forEach(card => {
+      card.hidden = button.dataset.filter !== 'all' && card.dataset.category !== button.dataset.filter;
+      if (!card.hidden) count++;
+    });
+    const output = document.querySelector('#project-count');
+    if (output) output.textContent = `${count} ${count === 1 ? 'project' : 'projects'}`;
+  }));
+</script>

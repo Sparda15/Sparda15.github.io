@@ -1,0 +1,8 @@
+---
+import { experience } from '../data/experience';
+---
+<ol class="timeline">{experience.map((job, index) => <li class:list={['timeline-entry', { secondary: job.secondary }]}>
+  <div class="timeline-marker" aria-hidden="true">0{index + 1}</div>
+  <div class="job-company"><p class="eyebrow">{job.secondary ? 'Supporting experience' : 'Professional experience'}</p><h2>{job.company}</h2><p>{job.focus}</p></div>
+  <div><h3>{job.role}</h3><ul>{job.responsibilities.map(item => <li>{item}</li>)}</ul></div>
+</li>)}</ol>

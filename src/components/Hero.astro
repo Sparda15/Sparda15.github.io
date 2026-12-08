@@ -1,0 +1,33 @@
+---
+import { profile } from '../data/profile';
+const titleWords = profile.title.split(' ');
+const lastWord = titleWords.pop();
+const firstWord = titleWords.shift();
+---
+<section class="hero container" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="tiny-square"></span> {profile.name}</p>
+    <h1 id="hero-title">{firstWord}<br />{titleWords.join(' ')} <span>{lastWord}.</span></h1>
+    <p class="hero-specializations">{profile.specializations}</p>
+    <p class="hero-description">{profile.description}</p>
+    <div class="actions">
+      <a class="button primary" href="/projects/">View Projects <span aria-hidden="true">↗</span></a>
+      {profile.cv ? <a class="button" href={profile.cv} download>Download CV ↓</a> : <span class="button unavailable" aria-disabled="true">Download CV <small>Coming soon</small></span>}
+    </div>
+    <div class="hero-links"><a href={profile.github}>GitHub ↗</a><a href="/contact/">Contact ↗</a></div>
+  </div>
+  <div class="engineering-visual" aria-hidden="true">
+    <div class="visual-label">REAL-TIME / SYSTEMS THINKING</div>
+    <svg viewBox="0 0 480 420" fill="none">
+      <defs><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" stroke="currentColor" stroke-opacity=".13" /></pattern></defs>
+      <rect width="480" height="420" fill="url(#grid)" />
+      <g stroke="currentColor"><ellipse cx="240" cy="210" rx="164" ry="65" transform="rotate(-30 240 210)" opacity=".4" /><ellipse cx="240" cy="210" rx="164" ry="65" transform="rotate(30 240 210)" opacity=".4" /><ellipse cx="240" cy="210" rx="164" ry="65" transform="rotate(90 240 210)" opacity=".4" />
+      <path d="m240 100 95 55v110l-95 55-95-55V155zM145 155l95 55 95-55M240 210v110" stroke-width="1.5" />
+      <path d="M240 100v110l-95 55M240 210l95 55" stroke-dasharray="4 6" opacity=".45" />
+      <path d="M240 45v45M240 330v45M50 210h65M365 210h65" opacity=".4" /></g>
+      <g fill="currentColor"><circle cx="240" cy="210" r="4"/><circle cx="240" cy="100" r="3"/><circle cx="145" cy="265" r="3"/><circle cx="335" cy="265" r="3"/></g>
+    </svg>
+    <div class="visual-footer"><span>C++ / UNREAL ENGINE</span><span>3D ↗</span></div>
+  </div>
+</section>
+<div class="focus-strip"><div class="container"><span>ENGINEERING FOCUS</span><p>Simulation architecture</p><p>Engine systems</p><p>Rendering & tools</p></div></div>

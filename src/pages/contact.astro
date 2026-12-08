@@ -1,0 +1,12 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import { profile } from '../data/profile';
+const contacts = [
+  { name: 'GitHub', detail: 'Code & independent engineering', href: profile.github },
+  { name: 'LinkedIn', detail: 'Professional profile', href: profile.linkedin },
+  { name: 'Email', detail: 'Professional enquiries', href: profile.email ? `mailto:${profile.email}` : '' },
+  { name: 'Download CV', detail: 'Experience & technical background', href: profile.cv },
+  { name: 'ArtStation', detail: 'Supporting portfolio · Technical art & 3D work', href: profile.artstation },
+];
+---
+<MainLayout title="Contact" description="Connect with Juan Manuel Fernández about simulation software, Unreal Engine C++ development and real-time engineering."><div class="container page-content"><header class="page-heading"><p class="eyebrow">CONTACT</p><h1>Let's talk<br /><span>engineering.</span></h1><p>For conversations about simulation software, Unreal Engine systems, rendering and tools development.</p></header><div class="contact-list">{contacts.map(contact => <div class="contact-row"><div><h2>{contact.name}</h2><p>{contact.detail}</p></div>{contact.href ? <a class="button" href={contact.href} download={contact.name === 'Download CV' ? true : undefined}>{contact.name === 'Download CV' ? 'Download PDF ↓' : `Open ${contact.name} ↗`}</a> : <span class="muted">{contact.name === 'Download CV' ? 'CV not yet available' : 'Not yet provided'}</span>}</div>)}</div></div></MainLayout>
