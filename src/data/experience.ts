@@ -11,6 +11,14 @@ export const experience = [
     ],
   },
   {
+    company: 'Lionbridge Poland', role: 'Game QA / Interfaces / Translation', secondary: false,
+    focus: 'Quality assurance / Game interfaces / Localization',
+    responsibilities: [
+      'Work on quality assurance for games including Diablo IV and Warcraft II: Remastered.',
+      'Contribute to game interfaces and translations.',
+    ],
+  },
+  {
     company: 'Exagona', role: 'Unreal Engine Programmer', secondary: false,
     focus: 'C++ / Unreal Engine / Engineering tools',
     responsibilities: [
