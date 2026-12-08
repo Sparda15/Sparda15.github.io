@@ -1,11 +1,5 @@
 # Juan Manuel Fernández — Engineering Portfolio
 
-A static professional portfolio for a Simulation Software Engineer specialising in Unreal Engine, C++, real-time 3D and software architecture. Built with Astro 7, strict TypeScript and plain CSS. No UI framework, backend, database, external fonts or animation library.
-
-The home page highlights **ThermalSimulation**, **Modern Send2UE** and **VTuber Lab**, all **In Development**. Five additional proposals remain **Planned** in the project index. The supporting **Technical Art** section shows original Mustang GT 2015 and MP40 renders from ArtStation. The galleries switch between recorded images; they do not simulate thermal behaviour or render an interactive 3D model.
-
-Modern Send2UE and VTuber Lab were reviewed from their public GitHub READMEs; ThermalSimulation was reviewed from the owner's local ThermalBufferLab documentation and existing captures. This is a curated snapshot, not an automatic GitHub/ArtStation feed. Sources and capture provenance are recorded in `docs/content-sources.md`.
-
 ## Requirements and local development
 
 - Node.js **24 LTS**, version 24.15.0 or newer (see `.nvmrc`). Node 19 is not supported.
