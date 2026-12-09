@@ -7,11 +7,29 @@ technologies: ["C++", "Unreal Engine 5.7", "OpenCV", "VRM4U"]
 featured: true
 order: -5
 repository: "https://github.com/Sparda15/VTuber-UE5.7"
+cover: ../../assets/vtuber/02_wink_smile.png
+coverAlt: "Flat blue and volumetric cyan test robots rendered in Unreal, both showing a synthetic wink and smile."
+galleryNote: "Unreal Engine 5.7.4 renders from the public repository, dated 9 December 2026. Both test puppets use synthetic expression data; these are not webcam tracking or VRM demonstrations."
+gallery:
+  - src: ../../assets/vtuber/01_neutral.png
+    alt: "A flat blue test robot and a shaded cyan 3D robot with open eyes and neutral mouths against a black background."
+    label: "Neutral"
+    caption: "Neutral pose — the same synthetic face frame applied to a flat 2D puppet and a volumetric 3D puppet."
+  - src: ../../assets/vtuber/02_wink_smile.png
+    alt: "The 2D and 3D test robots tilt their heads, close one eye and widen their mouths in a synthetic wink and smile pose."
+    label: "Wink & smile"
+    caption: "Wink and smile — independent eyelid control, mouth scaling and head pose rendered in Unreal."
+  - src: ../../assets/vtuber/03_mouth_pose.png
+    alt: "The flat and volumetric test robots show open round mouths and tilted heads."
+    label: "Mouth & pose"
+    caption: "Mouth and head pose — synthetic jaw opening and rotation applied to geometric components."
 ---
 
 ## Overview
 
 An independent Unreal Engine 5.7.4 C++ starter project exploring the connection between camera input, facial tracking and VRM avatars. The public repository includes the VTuber_API plugin and VRM4U integration. It is an integration laboratory in development, not a finished avatar application.
+
+The 9 December update adds a rendered expression gallery with two procedural test puppets: one flat and one volumetric. Both consume the same face-frame data, making expression changes visible before integrating a complete avatar.
 
 ## Problem / Objective
 
@@ -21,6 +39,8 @@ Provide a foundation for testing tracking data in Unreal, exposing it to C++ and
 
 The documented components separate webcam capture, tracking providers and avatar import. `CameraTrackingComponent` exposes tracking frames through `OnFaceFrameUpdated` and `GetLatestFaceFrame`. VRM4U supplies avatar import; mapping tracking values to bones and morph targets is a separate animation task.
 
+The test puppets inherit from `VTuberTestAvatar` and receive frames through `ApplyTrackingFrame`. Separate geometric components represent the eyes, mouth and head. These puppets are not Live2D or VRM models, and they do not use skeletal meshes or morph targets.
+
 ## Technologies
 
 C++, Unreal Engine 5.7.4, OpenCV 4.12.0 and VRM4U. The repository targets Windows x64 and documents the required Visual Studio toolchain and third-party dependencies.
@@ -28,6 +48,8 @@ C++, Unreal Engine 5.7.4, OpenCV 4.12.0 and VRM4U. The repository targets Window
 ## Implementation Details
 
 Fake tracking mode provides a smoke-test path without requiring a webcam. The default game mode exercises tracking and logs results; it does not automatically spawn or animate an avatar. A VRM model must be supplied separately.
+
+The separate `L_ExpressionGallery` map creates both test puppets and cycles through neutral, wink/smile and open-mouth/head-pose frames. `BlinkL` and `BlinkR` control each eyelid, `JawOpen` scales the mouth and `Smile` widens it. The flat puppet uses planar tilt and small offsets; the 3D puppet uses yaw, pitch and roll.
 
 The README also describes webcam capture, basic Haar face detection and an external OpenSeeFace UDP provider. Basic face detection is not a full facial performance tracker, and the external tracker runs separately from Unreal.
 
@@ -37,11 +59,15 @@ Tracking providers, camera devices, avatar rigs and engine versions introduce di
 
 ## Performance & Results
 
-The repository documents an Editor Win64 build following migration to Unreal 5.7.4. This portfolio update did not build or execute the project. Real camera tracking, avatar rendering, external-provider compatibility and Shipping builds remain validation work; no performance measurements are claimed here.
+The repository's [validation record](https://github.com/Sparda15/VTuber-UE5.7/blob/main/VALIDATION.md) reports a successful Editor Win64 build, expression parser tests and synthetic UDP integration through the real receiver. It also records three 1600 × 900 images rendered offscreen with Unreal 5.7.4 and D3D12 for the 2D/3D gallery.
+
+This portfolio update reused the published renders and did not rerun those tests. Real webcam accuracy, live tracking with a person, VRM import/animation and Shipping builds remain validation work. No performance measurements are claimed here.
 
 ## Screenshots & Videos
 
-Dedicated captures will be added after a representative camera-to-avatar workflow has been validated. No stock or unrelated render is presented as evidence of this project.
+The gallery above shows the three original renders from the repository's `Docs/Images` directory. They demonstrate repeatable synthetic expressions applied to the two test puppets, not camera-derived facial performance.
+
+The [test-avatar guide](https://github.com/Sparda15/VTuber-UE5.7/blob/main/Docs/TestAvatars.md) explains the scene, reusable actors and capture script. Live OpenSeeFace input is connected to both actors through the `-VTuberLive` option, but visual validation with a person remains pending.
 
 ## Repository / Source Code
 

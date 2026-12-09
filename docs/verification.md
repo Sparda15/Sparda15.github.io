@@ -1,5 +1,11 @@
 # Verification record
 
+## VTuber expression gallery — 9 December 2026
+
+- Inspected all three public Unreal renders and added them as a cover/gallery, preserving the documented synthetic-input and geometric-puppet limitations.
+- Updated the project text from its README, test-avatar guide and validation record. No underlying Unreal tests were rerun.
+- `npm run validate` passed: 25 checked files with zero errors/warnings/hints, 14 HTML pages, 8 project details and 306 local references. New images were optimised to WebP during the build.
+
 ## Modern Send2UE media update — 9 December 2026
 
 - Reviewed the public GitHub README/release and the owner's newer local 0.1.22 development documentation. The public release remains 0.1.21; the portfolio retains In Development status.

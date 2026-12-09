@@ -54,6 +54,12 @@ The original JPGs are stored in `src/assets/artstation/`. Responsive WebP output
 - Public README reviewed on 8 December 2026: Unreal Engine 5.7.4 / Win64 starter with VTuber_API and VRM4U, OpenCV, fake tracking smoke test and external tracking integration paths.
 - Status **In Development**. No repository code was copied or executed. Build and validation statements are attributed to the repository; camera, avatar and external-tracker validation is not claimed by this portfolio.
 
+### Expression gallery update — 9 December 2026
+
+Reviewed README, `Docs/TestAvatars.md` and `VALIDATION.md` at public commit `8276a742658c021a124d88cc8f2af6105b5c792a`. Reused the owner's three original 1600 × 900 renders from `Docs/Images/`: `01_neutral.png`, `02_wink_smile.png` and `03_mouth_pose.png`, stored unchanged in `src/assets/vtuber/`. The wink/smile render is the project cover; all three appear in the detail gallery with optimised WebP output.
+
+The repository records offscreen D3D12 rendering of geometric 2D/3D test puppets driven by synthetic face frames. These are not Live2D/VRM models or evidence of live webcam accuracy. The portfolio now describes the test gallery and attributed parser/UDP validation; no Unreal build, render or integration test was rerun for this update.
+
 ## MP40 — Technical Art
 
 Original project: https://lastknight.artstation.com/projects/x3oxR2 — **MP 40 3D model**, Juan M Fernandez. Selected from the top of the owner's public ArtStation portfolio on 8 December 2026. Its description identifies a game-ready model for Unreal Engine; no polygon count, performance result or production use is inferred.
