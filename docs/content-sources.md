@@ -1,4 +1,4 @@
-# Content sources — 8 December 2026
+# Content sources — updated 9 December 2026
 
 ## Modern Send2UE
 
@@ -6,6 +6,20 @@
 - README observed: active development; version 0.1.21 prerelease; JMF attribution; GPL-3.0-or-later.
 - Description and scope were curated from the visible README. No repository code was copied or executed. No automatic synchronisation is enabled. Recheck the README before updating compatibility or release claims.
 - Portfolio status remains **In Development**, even though source and prerelease downloads are public. The portfolio does not claim integration tests were rerun.
+
+### Development update — 9 December 2026
+
+GitHub API review confirmed public `main` at `a8f669bee836a23af30199335a4049253a4863f3` and prerelease `v0.1.21` (published 2 December). The owner's local BlenderPlugin README, CHANGELOG and PROJECT_STATUS describe **0.1.22 development preview**, dated 7 December. Those local changes are not presented as a public release. The plugin checkout was read only; no plugin files, commits or releases were changed.
+
+Selected existing 1280 × 900 Blender UI captures from its `test_cache` directory:
+
+| Portfolio file under `src/assets/send2ue/` | Original file | Recorded file date |
+| --- | --- | --- |
+| surface.png | ui_material_SURFACE.png | 7 December 2026 |
+| orientation.png | ui_material_ORIENTATION.png | 2 December 2026 |
+| material-sync.png | ui_material_ROUNDTRIP.png | 1 December 2026 |
+
+Images were inspected and copied unchanged. They show test-scene UI, not a live Unreal transfer or validated shader results. Surface settings and material-sync captures explicitly identify the lack of a real Unreal connection. Local development notes report Blender and simulated Unreal tests; the portfolio does not claim those tests were rerun. Astro generates responsive WebP delivery images.
 
 ## ThermalSimulation / ThermalBufferLab
 

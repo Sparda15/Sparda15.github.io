@@ -1,5 +1,12 @@
 # Verification record
 
+## Modern Send2UE media update — 9 December 2026
+
+- Reviewed the public GitHub README/release and the owner's newer local 0.1.22 development documentation. The public release remains 0.1.21; the portfolio retains In Development status.
+- Inspected and reused three existing Blender UI captures, with accurate dates and explicit limits. Added a project cover and gallery without changing the source plugin checkout.
+- `npm run validate` passed: 25 checked files with zero errors, warnings or hints; 14 HTML pages, 8 project details and 298 local references. Astro generated optimised WebP variants of the new images.
+- These checks cover the portfolio build; no Blender/Unreal integration or shader tests were rerun.
+
 ## First public version — 8 December 2026
 
 - Published at https://sparda15.github.io/ from commit `689e1fc`. GitHub Pages source is GitHub Actions, with HTTPS enforced.

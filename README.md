@@ -110,7 +110,7 @@ cover: ./assets/my-project.webp
 coverAlt: "Describe what is actually visible in this image"
 ```
 
-Astro's image component generates the cover output at build time, sets dimensions and lazy-loads it. `coverAlt` is required when a cover is specified. Cover images are optional. ThermalSimulation uses an actual laboratory preview; Modern Send2UE has no fabricated screenshot.
+Astro's image component generates the cover output at build time, sets dimensions and lazy-loads it. `coverAlt` is required when a cover is specified. Cover images are optional. ThermalSimulation uses an actual laboratory preview; Modern Send2UE uses recorded Blender development UI captures in `src/assets/send2ue/`, with dates and validation limits in the captions.
 
 For a project gallery, add `gallery` entries to its Markdown frontmatter. Each entry takes a relative `src`, descriptive `alt`, short selector `label` and factual `caption`:
 
