@@ -1,34 +1,52 @@
 ---
 title: "ThermalSimulation"
-description: "An Unreal Engine thermal-buffer and sensor prototype, explored through the ThermalBufferLab test scene."
+description: "Compare visible and infrared views of clouds, ocean surfaces, materials and Niagara effects in Unreal Engine."
 category: "Simulation"
 status: "In Development"
 technologies: ["C++", "Unreal Engine", "HLSL", "Sensor Simulation"]
 featured: true
 order: -20
-cover: "../../assets/thermal/lwir.png"
-coverAlt: "LWIR preview of the ThermalBufferLab scene, with a cube and sphere rendered at different grey levels."
-galleryNote: "Existing captures from the local ThermalBufferLab test project. The selector switches recorded views; it does not run a thermal simulation or change physical parameters. These are display previews, not calibrated sensor imagery."
-gallery:
-  - src: "../../assets/thermal/scene.png"
-    label: "Scene"
-    alt: "Unreal Editor test scene containing a cube and sphere on a plane, with editor icons visible."
-    caption: "Scene — the simple geometric test environment used by ThermalBufferLab."
-  - src: "../../assets/thermal/temperature.png"
-    label: "Temperature"
-    alt: "Temperature preview of the same plane, cube and sphere in different grey levels."
-    caption: "Temperature — a greyscale display of the registered thermal objects."
-  - src: "../../assets/thermal/lwir.png"
-    label: "LWIR"
-    alt: "LWIR radiance preview of the scene, with a bright sphere and darker cube and plane."
-    caption: "LWIR radiance — a recorded preview from the laboratory, shown without a numerical measurement overlay."
+cover: ../../assets/thermal/01_Orbita_Lit.png
+coverAlt: "Cloud formations over a blue ocean along the curved horizon in ThermalBufferLab."
+galleryNote: "Recorded in Unreal Engine 5.7.4 on 14 December 2026. Each infrared band has its own display scale. Clouds, water and particles can move between consecutive captures."
+comparisons:
+  - label: "Orbit"
+    description: "Clouds over the ocean along the curved horizon"
+    visible: ../../assets/thermal/01_Orbita_Lit.png
+    lwir: ../../assets/thermal/01_Orbita_LWIR.png
+    mwir: ../../assets/thermal/01_Orbita_MWIR.png
+  - label: "Sea level"
+    description: "The ocean horizon seen from near the waterline"
+    visible: ../../assets/thermal/02_Cielo_Lit.png
+    lwir: ../../assets/thermal/02_Cielo_LWIR.png
+    mwir: ../../assets/thermal/02_Cielo_MWIR.png
+  - label: "Aerial"
+    description: "Sunlight reflected on the ocean from an elevated viewpoint"
+    visible: ../../assets/thermal/03_Altura_Lit.png
+    lwir: ../../assets/thermal/03_Altura_LWIR.png
+    mwir: ../../assets/thermal/03_Altura_MWIR.png
+  - label: "Water"
+    description: "Close view of a sphere with a rippled water surface"
+    visible: ../../assets/thermal/04_Agua_Lit.png
+    lwir: ../../assets/thermal/04_Agua_LWIR.png
+    mwir: ../../assets/thermal/04_Agua_MWIR.png
+  - label: "Metal"
+    description: "Painted metal surfaces in the materials test scene"
+    visible: ../../assets/thermal/05_Metal_Lit.png
+    lwir: ../../assets/thermal/05_Metal_LWIR.png
+    mwir: ../../assets/thermal/05_Metal_MWIR.png
+  - label: "Niagara"
+    description: "Smoke, flame and sparks in the Niagara test scene"
+    visible: ../../assets/thermal/06_Niagara_Lit.png
+    lwir: ../../assets/thermal/06_Niagara_LWIR.png
+    mwir: ../../assets/thermal/06_Niagara_MWIR.png
 ---
 
 ## Overview
 
-ThermalSimulation is an independent Unreal Engine prototype for inspecting thermal properties and sensor outputs. ThermalBufferLab provides a small C++ test environment with simple geometry, separate from employer work.
+ThermalSimulation is my independent Unreal Engine prototype for inspecting thermal properties and sensor outputs. The ThermalBufferLab project brings together a georeferenced ocean and atmosphere, material samples and Niagara effects.
 
-**In development.** The current portfolio preview uses captures already saved in the local laboratory. No public repository is linked yet.
+**In development.** The gallery shows six scenes from my local build of ThermalBufferLab.
 
 ## Problem / Objective
 
@@ -44,23 +62,23 @@ C++, Unreal Engine rendering, HLSL shaders and editable sensor profiles. Python 
 
 ## Implementation Details
 
-The local documentation describes thermal property inspection, band-integrated emission and optional atmosphere, noise, response and quantisation effects. It also describes local constant-density thermal volumes. The gallery above shows only the base scene, temperature and LWIR previews; it is not evidence for every documented mode.
+The lab combines thermal material properties with atmospheric and sensor effects. The comparison above pairs visible renders with long-wave infrared (LWIR) and mid-wave infrared (MWIR) previews. The orbital scene shows cloud cover over the ocean, while the Niagara scene shows smoke, flame and particles.
 
 ## Technical Challenges
 
-Keeping scene identifiers, thermal data and rendering consistent is central to the prototype. Display previews must also remain distinct from raw physical outputs. The current model does not provide calibrated sensor imagery, arbitrary volumetric cloud sampling or scattering.
+Keeping scene identifiers, thermal data and rendering consistent is central to the prototype. Each band uses a separate display scale, so equal shades of grey across two views can represent different radiance values. The previews are qualitative and uncalibrated.
 
 ## Performance & Results
 
-The project contains local validation scripts and records. They were not rerun for this portfolio update. No GPU timing, frame-rate improvement, large-scene performance or cross-platform certification is claimed.
+The images document the visual output of the prototype. Performance measurements are pending.
 
 ## Screenshots & Videos
 
-Use the view selector above to inspect the saved laboratory captures. These images retain their original framing and editor overlays. Dedicated presentation captures and videos can be added later without changing the page template.
+Choose one of six scenes and a pair of views. Drag the divider to compare them or move it to either edge to see a single frame. The 18 source captures were recorded at 2560 × 1440 in ThermalBufferLab on 14 December 2026.
 
 ## Repository / Source Code
 
-The project is currently represented from local documentation and captures supplied through the owner's project path. A public source link will be added if one becomes available.
+The source code is currently private.
 
 ## Lessons Learned
 

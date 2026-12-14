@@ -22,6 +22,13 @@ const projects = defineCollection({
       caption: z.string().min(1),
     })).default([]),
     galleryNote: z.string().optional(),
+    comparisons: z.array(z.object({
+      label: z.string().min(1),
+      description: z.string().min(1),
+      visible: image(),
+      lwir: image(),
+      mwir: image(),
+    })).default([]),
     video: z.string().optional(),
     videoCaption: z.string().optional(),
     videoCaptions: z.string().optional(),

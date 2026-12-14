@@ -112,6 +112,8 @@ coverAlt: "Describe what is actually visible in this image"
 
 Astro's image component generates the cover output at build time, sets dimensions and lazy-loads it. `coverAlt` is required when a cover is specified. Cover images are optional. ThermalSimulation uses an actual laboratory preview; Modern Send2UE uses recorded Blender development UI captures in `src/assets/send2ue/`, with dates and validation limits in the captions.
 
+For a split comparison, copy a `comparisons` entry from `thermal-simulation.md`. Each scene has a label, a short description and three matching 16:9 images named `visible`, `lwir` and `mwir`. Keep the camera framing consistent across each set.
+
 For a project gallery, add `gallery` entries to its Markdown frontmatter. Each entry takes a relative `src`, descriptive `alt`, short selector `label` and factual `caption`:
 
 ```yaml

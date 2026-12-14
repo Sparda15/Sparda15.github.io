@@ -1,4 +1,12 @@
-# Content sources — updated 9 December 2026
+# Content sources — updated 14 December 2026
+
+## Gallery refresh — 14 December 2026
+
+- ThermalBufferLab supplied the six scenes in `Portfolio/Demo_2026-12-14`. Each has a Lit, LWIR and MWIR PNG (2560 × 1440). Their original filenames are preserved under `src/assets/thermal/`. The comparison uses consecutive renders with independent display scales.
+- VTuber Lab's local `Docs/Images` supplied the four updated puppet and panel PNGs. Three additional poses came from `artifacts/Comparison/Seed_{neutral,wink,mouth}.png`. Local validation notes describe synthetic test input. The public repository at `b5cccce` predates these renders.
+- [Seed-san](https://github.com/vrm-c/vrm-specification/tree/master/samples/Seed-san) © VirtualCast, Inc. [VRM Public License 1.0](https://vrm.dev/en/licenses/1.0/). Only the renders are included. No model files or SDKs are distributed here.
+
+Earlier entries below record previous gallery versions.
 
 ## Modern Send2UE
 
