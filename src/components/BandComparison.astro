@@ -30,7 +30,8 @@ const keys = Object.keys(bands) as Array<keyof typeof bands>;
     <div class="frame">
       {keys.map(key => <div data-band={key}>
         <Image src={scene[key]} alt={scene.description + ' — ' + bands[key]} width={1600}
-          widths={[480, 800, 1200, 1600]} sizes="(max-width: 1280px) 94vw, 1200px" format="webp" loading="lazy" />
+          widths={[480, 800, 1200, 1600, 2400, 3840].filter(width => width <= scene[key].width)}
+          sizes="(max-width: 1280px) 94vw, 1200px" format="webp" loading="lazy" />
         <span>{bands[key]}</span>
       </div>)}
       <div class="divider" hidden aria-hidden="true"></div>

@@ -16,20 +16,20 @@ comparisons:
     lwir: ../../assets/thermal/01_Orbita_LWIR.png
     mwir: ../../assets/thermal/01_Orbita_MWIR.png
   - label: "Sea level"
-    description: "The ocean horizon seen from near the waterline"
-    visible: ../../assets/thermal/02_Cielo_Lit.png
-    lwir: ../../assets/thermal/02_Cielo_LWIR.png
-    mwir: ../../assets/thermal/02_Cielo_MWIR.png
+    description: "Waves and the distant horizon seen from 2 m above the water"
+    visible: ../../assets/thermal/03_Horizonte_Lit.png
+    lwir: ../../assets/thermal/03_Horizonte_LWIR.png
+    mwir: ../../assets/thermal/03_Horizonte_MWIR.png
   - label: "Aerial"
-    description: "Sunlight reflected on the ocean from an elevated viewpoint"
-    visible: ../../assets/thermal/03_Altura_Lit.png
-    lwir: ../../assets/thermal/03_Altura_LWIR.png
-    mwir: ../../assets/thermal/03_Altura_MWIR.png
+    description: "Sunlight reflected on the ocean from an altitude of 1 km"
+    visible: ../../assets/thermal/06_Aerial_Lit.png
+    lwir: ../../assets/thermal/06_Aerial_LWIR.png
+    mwir: ../../assets/thermal/06_Aerial_MWIR.png
   - label: "Water"
-    description: "Close view of a sphere with a rippled water surface"
-    visible: ../../assets/thermal/04_Agua_Lit.png
-    lwir: ../../assets/thermal/04_Agua_LWIR.png
-    mwir: ../../assets/thermal/04_Agua_MWIR.png
+    description: "A boat beside the sun’s reflection on the waves, viewed from 30.5 m above the sea"
+    visible: ../../assets/thermal/01_Mar_Lit.png
+    lwir: ../../assets/thermal/01_Mar_LWIR.png
+    mwir: ../../assets/thermal/01_Mar_MWIR.png
   - label: "Metal"
     description: "Painted metal surfaces in the materials test scene"
     visible: ../../assets/thermal/05_Metal_Lit.png
@@ -74,7 +74,7 @@ The images document the visual output of the prototype. Performance measurements
 
 ## Screenshots & Videos
 
-Choose one of six scenes and a pair of views. Drag the divider to compare them or move it to either edge to see a single frame. The 18 source captures were recorded at 2560 × 1440 in ThermalBufferLab on 14 December 2026.
+Choose one of six scenes and a pair of views. Drag the divider to compare them or move it to either edge to see a single frame. ThermalBufferLab captured Sea level, Aerial and Water at 3840 × 2160 and the other three scenes at 2560 × 1440 on 14 December 2026.
 
 ## Repository / Source Code
 
